@@ -8,6 +8,7 @@ on:
 permissions:
   contents: read
   pull-requests: write # 5monkeys/cobertura-action posts a coverage comment
+  checks: write # 5monkeys/cobertura-action also creates a check run
 
 jobs:
   ci:
