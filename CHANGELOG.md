@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.2.2](https://github.com/Flagsmith/flagsmith-sql-flag-engine/compare/v0.2.1...v0.2.2) (2026-12-04)
+
+
+### CI
+
+* Add explicit GITHUB_TOKEN permissions to workflows ([#32](https://github.com/Flagsmith/flagsmith-sql-flag-engine/issues/32)) ([66e90da](https://github.com/Flagsmith/flagsmith-sql-flag-engine/commit/66e90da9d843d9b59a7646fcce94ca3777076e4e))
+* Publish from a protected environment and pin actions ([#33](https://github.com/Flagsmith/flagsmith-sql-flag-engine/issues/33)) ([6d9f41e](https://github.com/Flagsmith/flagsmith-sql-flag-engine/commit/6d9f41ee06760c2064b4028d13dd552aee2c2ae9))
+
+
+### Dependency Updates
+
+* Update dependency semver to v3.1.3 [SECURITY] ([#30](https://github.com/Flagsmith/flagsmith-sql-flag-engine/issues/30)) ([b8df480](https://github.com/Flagsmith/flagsmith-sql-flag-engine/commit/b8df480de130bc2547440fd338487826d721a4db))
+* Update dependency urllib3 to v2.8.0 [SECURITY] ([#31](https://github.com/Flagsmith/flagsmith-sql-flag-engine/issues/31)) ([24318f0](https://github.com/Flagsmith/flagsmith-sql-flag-engine/commit/24318f02992e3487a5d74321900329530765cbab))
+
+
+### Other
+
+* Use the shared Renovate preset ([#28](https://github.com/Flagsmith/flagsmith-sql-flag-engine/issues/28)) ([c552757](https://github.com/Flagsmith/flagsmith-sql-flag-engine/commit/c552757821f5263caa0961653fee9d28b7a07eb8))
+
 ## [0.2.1](https://github.com/Flagsmith/flagsmith-sql-flag-engine/compare/v0.2.0...v0.2.1) (2026-11-06)
 
 
