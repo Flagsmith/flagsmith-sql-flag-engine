@@ -31,7 +31,7 @@ jobs:
         run: docker compose up --detach --wait clickhouse
       - run: make test opts='--cov-fail-under=100'
       - name: Upload Coverage
-        if: always()
+        if: ${{ !cancelled() }}
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           use_oidc: true
