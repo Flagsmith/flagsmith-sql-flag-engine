@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      id-token: write # Authenticate the Codecov upload
+      code-quality: write # Upload the coverage report
     env:
       CLICKHOUSE_HOST: localhost
       CLICKHOUSE_PORT: "8123"
@@ -32,7 +32,9 @@ jobs:
       - run: make test opts='--cov-fail-under=100'
       - name: Upload Coverage
         if: ${{ !cancelled() }}
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        uses: actions/upload-code-coverage@2b21a77928be8d5168c2b9581a67f2adbebacc52 # v1.4.4
         with:
-          use_oidc: true
-          files: coverage.xml
+          file: coverage.xml
+          language: Python
+          label: code-coverage/pytest
+          fail-on-error: false # Flip to true once Code Quality is enabled on this repository
