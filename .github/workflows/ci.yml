@@ -12,6 +12,8 @@ jobs:
   ci:
     name: CI
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     env:
       CLICKHOUSE_HOST: localhost
       CLICKHOUSE_PORT: "8123"
@@ -28,7 +30,7 @@ jobs:
         run: docker compose up --detach --wait clickhouse
       - run: make test opts='--cov-fail-under=100'
       - name: Upload coverage report
-        if: always()
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: coverage-report
@@ -37,25 +39,27 @@ jobs:
   coverage:
     name: Coverage report
     needs: ci
-    # Only for PRs from this repository: fork PRs get a read-only token. Runs no PR code.
-    if: ${{ !cancelled() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
+    # Runs no pull request code, so it can hold the only write scope in this workflow.
     permissions:
-      pull-requests: write # Post the coverage report comment on the PR
-      checks: write # 5monkeys/cobertura-action also creates a check run
+      contents: read
+      id-token: write # Authenticate the Codecov upload
     steps:
+      # codecov-action matches the paths in coverage.xml against the repository, and fails without it.
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
       - name: Download coverage report
         id: download
-        # No report if the test job failed before running pytest; skip reporting then.
+        # No report if the ci job failed before running pytest; skip reporting then.
         continue-on-error: true
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: coverage-report
 
-      - name: Report Coverage
+      - name: Upload Coverage
         if: steps.download.outcome == 'success'
-        uses: 5monkeys/cobertura-action@ee5787cc56634acddedc51f21c7947985531e6eb # v14
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
-          minimum_coverage: 100
-          fail_below_threshold: true
-          show_missing: true
+          use_oidc: true
+          files: coverage.xml
